@@ -1,0 +1,52 @@
+# Nombre del Estudiante: Natalia Dominguez Getial
+# Grupo: 213022
+# Programa: Fundamentos de ProgramaciOn
+# COdigo fuente: Autoria propia
+# PROBLEMA 5
+
+# Funcion para calcular el total de horas y clasificar la jornada
+def calcular_jornada(recurso):
+    total_horas = sum(recurso[1:])
+
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+
+    return total_horas, clasificacion
+
+
+# Matriz para almacenar los datos de los cuatro recursos
+matriz = []
+
+# Dias de la semana que se deben registrar
+dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+
+print("REGISTRO DE HORAS SEMANALES")
+print("-----------------------------------")
+
+# Ingresar los datos de los cuatro recursos
+for i in range(4):
+    nombre = input(f"\nIngrese el nombre del recurso {i + 1}: ")
+
+    horas = []
+
+    for dia in dias:
+        cantidad = float(input(f"Ingrese las horas trabajadas el {dia}: "))
+        horas.append(cantidad)
+
+    # Agregar el nombre y las horas a la matriz
+    matriz.append([nombre] + horas)
+
+
+# Mostrar el reporte final
+print("\nREPORTE DE HORAS SEMANALES")
+print("-----------------------------------")
+
+for recurso in matriz:
+    total, clasificacion = calcular_jornada(recurso)
+
+    print("Nombre del recurso:", recurso[0])
+    print("Total de horas semanales:", f"{total:g}")
+    print("Clasificación:", clasificacion)
+    print("-----------------------------------")
